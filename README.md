@@ -6,6 +6,18 @@ Suppose $n$ real numbers have nonnegative total. If $k\ge1$ and $n\ge10k$, the r
 
 [Periodicity](MMS10k/PeriodicityAndSetup.lean) reduces the count to a short range of sizes. [Quartic moment estimates](MMS10k/QuarticMomentsAndWeakMMS.lean) give an initial bound, and [double counting](MMS10k/JohnsonAndAbelCounting.lean) sharpens it. See [the final module](MMS10k/RationalCertsAndMain.lean) for `manickam_miklos_singhi_ten_k` and the finite-type version.
 
+<!-- mathematical-illustration -->
+## How can 90% of all pairs be negative when the total is zero?
+
+Take one $19$ and nineteen copies of $-1$. Choose two **positions**, so even two equal numbers can form a pair. Only the 19 pairs containing the $19$ have a nonnegative sum. Each sums to $18$, enough to balance nine of the $171$ remaining pairs, each worth $-2$.
+
+That exceptional position explains the bound in the Manickam–Miklós–Singhi problem. Among $k$-element subsets of $n$ positions, exactly $\binom{n-1}{k-1}$ contain a given position. For $n\ge 10k$, the paper proves that **at least that many** subsets have nonnegative sum whenever the total is nonnegative. The list $(n-1,-1,\ldots,-1)$ attains the bound. The conjecture asks for the same guarantee starting at $4k$.
+
+![Nineteen points labeled minus one form 171 negative pairs around a central 19. The 19 spokes are the only positive pairs.](docs/intuition/motion.gif)
+
+Each line counts one unordered pair of positions in the equality example with $n=20$ and $k=2$. [Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## What the proof covers
 
 The theorem covers the stated range $n\ge10k$ for every positive $k$. The interval $4k\le n\lt 10k$ of the classical conjecture is outside the advertised theorem.
